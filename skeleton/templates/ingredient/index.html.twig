@@ -1,0 +1,48 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Ingredients - Manager{% endblock %}
+
+{% block content %}
+    <h1>🥕 Ingredients Manager</h1>
+    <p class="subtitle">Manage all your ingredients in one place</p>
+    
+    <div>
+        <a href="{{ path('app_ingredient_create') }}" class="btn btn-success">➕ Add New Ingredient</a>
+    </div>
+    
+    {% if ingredients is empty %}
+        <div class="card">
+            <p>No ingredients added yet. <a href="{{ path('app_ingredient_create') }}">Create one now!</a></p>
+        </div>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ingredient in ingredients %}
+                    <tr>
+                        <td>{{ ingredient.id }}</td>
+                        <td><strong>{{ ingredient.name }}</strong></td>
+                        <td>{{ ingredient.description ?? 'No description' }}</td>
+                        <td>
+                            <div class="action-links">
+                                <a href="{{ path('app_ingredient_show', {id: ingredient.id}) }}" class="btn btn-primary btn-small">View</a>
+                                <a href="{{ path('app_ingredient_edit', {id: ingredient.id}) }}" class="btn btn-warning btn-small">Edit</a>
+                                <form method="POST" action="{{ path('app_ingredient_delete', {id: ingredient.id}) }}" style="display: inline;" onsubmit="return confirm('Are you sure?');">
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

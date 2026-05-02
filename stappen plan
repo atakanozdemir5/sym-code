@@ -1,0 +1,94 @@
+Stap 1 – Entity maken (de database tabel)
+
+Typ dit in je terminal:
+
+php bin/console make:entity Ingredient
+
+Dan krijg je vragen:
+
+👉 Voeg dit toe:
+
+name → string (bijv. lengte 255)
+description → text
+
+Daarna:
+
+php bin/console make:migration
+php bin/console doctrine:migrations:migrate
+
+✔ Nu heb je een tabel in je database
+
+🔹 Stap 2 – Controller maken
+php bin/console make:controller IngredientController
+
+Symfony maakt:
+
+controller (backend logic)
+twig file (frontend)
+🔹 Stap 3 – CRUD laten genereren (belangrijk!)
+
+Dit is je beste vriend:
+
+php bin/console make:crud Ingredient
+
+👉 Dit doet ALLES voor je:
+
+formulieren
+pagina’s
+routes
+create/update/delete
+
+Dus je hoeft bijna niets zelf te bouwen
+
+🔹 Stap 4 – Start je project
+symfony server:start
+
+Of:
+
+php -S localhost:8000 -t public
+
+Ga naar:
+
+http://localhost:8000/ingredient
+🔹 Wat je nu zou moeten zien
+
+Een pagina met:
+
+lijst van ingredienten
+knop “New”
+edit knop
+delete knop
+😵‍💫 Meest voorkomende fouten (na lange tijd niet werken)
+❌ 1. Database werkt niet
+
+Check je .env:
+
+DATABASE_URL=
+❌ 2. Niks zichtbaar op pagina
+
+→ waarschijnlijk geen data
+👉 voeg eerst een ingredient toe
+
+❌ 3. Error bij migrate
+
+Probeer:
+
+php bin/console doctrine:database:create
+❌ 4. Routes werken niet
+
+Check:
+
+php bin/console debug:router
+🔹 Wat je docent eigenlijk wil zien
+
+Niet perfectie, maar:
+
+✔ Werkt CRUD
+✔ Je snapt wat er gebeurt
+✔ Je hebt commits
+✔ Je kunt uitleggen wat je hebt gedaan
+
+💬 Belangrijk (eerlijk)
+
+Na 7 maanden vergeten is heel normaal
+Symfony is niet iets dat je “onthoudt”, maar iets dat je opnieuw oppakt.

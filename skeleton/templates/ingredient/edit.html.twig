@@ -1,0 +1,25 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Edit Ingredient - {{ ingredient.name }}{% endblock %}
+
+{% block content %}
+    <h1>✏️ Edit Ingredient</h1>
+    <p class="subtitle">Update the details for "{{ ingredient.name }}"</p>
+    
+    <form method="POST" class="form">
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="name" style="display: block; margin-bottom: 5px; font-weight: 600;">Ingredient Name *</label>
+            <input type="text" id="name" name="name" required value="{{ ingredient.name }}" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
+        </div>
+        
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="description" style="display: block; margin-bottom: 5px; font-weight: 600;">Description</label>
+            <textarea id="description" name="description" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">{{ ingredient.description }}</textarea>
+        </div>
+        
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-success">✓ Update Ingredient</button>
+            <a href="{{ path('app_ingredient') }}" class="btn btn-primary">← Back</a>
+        </div>
+    </form>
+{% endblock %}
